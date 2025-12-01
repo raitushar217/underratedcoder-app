@@ -57,7 +57,7 @@ export const HomeScreen = ({ navigation }) => {
   ];
 
   const quickActions = [
-    { icon: 'code', label: 'Start Coding' },
+    { icon: 'code', label: 'Learn Coding' },
     { icon: 'book-open', label: 'Free Courses' },
     { icon: 'users', label: 'Community' },
     { icon: 'award', label: 'Challenges' },
@@ -131,7 +131,19 @@ export const HomeScreen = ({ navigation }) => {
           <Text style={[styles.sectionTitle, { color: theme.text }]}>Start Your Journey</Text>
           <View style={styles.quickActionsGrid}>
             {quickActions.map((action, index) => (
-              <TouchableOpacity key={index} style={styles.quickActionCard}>
+              <TouchableOpacity 
+                key={index} 
+                style={styles.quickActionCard}
+                onPress={() => {
+                  if (action.label === 'Free Courses') {
+                    navigation.navigate('FreeCourses');
+                  } else if (action.label === 'Learn Coding') {
+                    navigation.navigate('LearnCoding');
+                  } else if (action.label === 'Community') {
+                    navigation.navigate('Community');
+                  }
+                }}
+              >
                 <LinearGradient
                   colors={[colors.yellow[400], colors.yellow[500]]}
                   style={styles.quickActionGradient}
