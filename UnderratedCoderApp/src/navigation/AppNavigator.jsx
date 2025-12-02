@@ -3,8 +3,6 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { HomeScreen } from '../screens/HomeScreen';
 import { Login } from '../components/Login';
-import { Signup } from '../components/Signup';
-import { Jobs } from '../components/Jobs';
 import { Admissions } from '../components/Admissions';
 import { FullStackCourse } from '../screens/FullStackCourse';
 import { DSACourse } from '../screens/DSACourse';
@@ -13,6 +11,8 @@ import FreeDSAVideos from '../screens/FreeDSAVideos';
 import FreeFullstackVideos from '../screens/FreeFullstackVideos';
 import LearnCoding from '../screens/LearnCoding';
 import Community from '../screens/Community';
+import ContactUs from '../screens/ContactUs';
+import AboutUs from '../screens/AboutUs';
 
 const Stack = createStackNavigator();
 
@@ -29,8 +29,6 @@ export const AppNavigator = () => {
       >
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="Login" component={Login} />
-        <Stack.Screen name="Signup" component={Signup} />
-        <Stack.Screen name="Jobs" component={Jobs} />
         <Stack.Screen name="Admissions" component={Admissions} />
         <Stack.Screen name="FullStackCourse" component={FullStackCourse} />
         <Stack.Screen name="DSACourse" component={DSACourse} />
@@ -39,6 +37,8 @@ export const AppNavigator = () => {
         <Stack.Screen name="FreeFullstackVideos" component={FreeFullstackVideos} />
         <Stack.Screen name="LearnCoding" component={LearnCoding} />
         <Stack.Screen name="Community" component={Community} />
+        <Stack.Screen name="ContactUs" component={ContactUs} />
+        <Stack.Screen name="AboutUs" component={AboutUs} />
       </Stack.Navigator>
     </NavigationContainer>
   );

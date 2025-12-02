@@ -388,22 +388,33 @@ export const HomeScreen = ({ navigation }) => {
                 style={styles.menuItem}
                 onPress={() => {
                   setIsMenuOpen(false);
-                  navigation.navigate('Jobs');
+                  navigation.navigate('Admissions');
                 }}
               >
-                <Icon name="briefcase" size={24} color={colors.yellow[400]} />
-                <Text style={[styles.menuItemText, { color: theme.text }]}>Jobs & Internships</Text>
+                <Icon name="book" size={24} color={colors.yellow[400]} />
+                <Text style={[styles.menuItemText, { color: theme.text }]}>College Admissions</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 style={styles.menuItem}
                 onPress={() => {
                   setIsMenuOpen(false);
-                  navigation.navigate('Admissions');
+                  navigation.navigate('ContactUs');
                 }}
               >
-                <Icon name="book" size={24} color={colors.yellow[400]} />
-                <Text style={[styles.menuItemText, { color: theme.text }]}>College Admissions</Text>
+                <Icon name="mail" size={24} color={colors.yellow[400]} />
+                <Text style={[styles.menuItemText, { color: theme.text }]}>Contact Us</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.menuItem}
+                onPress={() => {
+                  setIsMenuOpen(false);
+                  navigation.navigate('AboutUs');
+                }}
+              >
+                <Icon name="info" size={24} color={colors.yellow[400]} />
+                <Text style={[styles.menuItemText, { color: theme.text }]}>About Us</Text>
               </TouchableOpacity>
 
               <View style={[styles.menuDivider, { backgroundColor: theme.border }]} />
