@@ -118,6 +118,7 @@ export const DSACourse = ({ navigation }) => {
             source={require('../assets/images/dsa.png')}
             style={styles.courseImage}
             resizeMode="contain"
+            onError={(e) => console.log('Image load error:', e.nativeEvent.error)}
           />
         </View>
 
@@ -298,6 +299,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 200,
     marginTop: spacing.lg,
+    marginBottom: spacing.lg,
     borderRadius: borderRadius.xl,
   },
   pricingCard: {

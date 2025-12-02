@@ -381,7 +381,7 @@ export const HomeScreen = ({ navigation }) => {
                 }}
               >
                 <Icon name="user" size={24} color={colors.yellow[400]} />
-                <Text style={[styles.menuItemText, { color: theme.text }]}>Sign In / Sign Up</Text>
+                <Text style={[styles.menuItemText, { color: theme.text }]}>Login</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -521,11 +521,15 @@ const styles = StyleSheet.create({
   },
   heroText: {
     alignItems: 'center',
+    width: '100%',
+    paddingHorizontal: spacing.md,
   },
   heroTitle: {
-    fontSize: fontSize['2xl'],
+    fontSize: fontSize.xl,
     fontWeight: fontWeight.black,
     textAlign: 'center',
+    flexWrap: 'wrap',
+    flexDirection: 'row',
   },
   heroWord: {
     color: colors.white,
@@ -626,12 +630,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: borderRadius.lg,
-    alignSelf: 'flex-start',
+    flex: 1,
+    maxWidth: 150,
   },
   difficultyText: {
     fontSize: fontSize.xs,
     fontWeight: fontWeight.bold,
     color: colors.black,
+    flexWrap: 'wrap',
   },
   featuresContainer: {
     backgroundColor: colors.gray[900] + '80',

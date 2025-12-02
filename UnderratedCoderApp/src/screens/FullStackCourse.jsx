@@ -100,6 +100,7 @@ export const FullStackCourse = ({ navigation }) => {
             source={require('../assets/images/full-stack.png')}
             style={styles.courseImage}
             resizeMode="contain"
+            onError={(e) => console.log('Image load error:', e.nativeEvent.error)}
           />
         </View>
 
@@ -176,6 +177,7 @@ export const FullStackCourse = ({ navigation }) => {
                   source={tech.image}
                   style={styles.techImage}
                   resizeMode="contain"
+                  onError={(e) => console.log(`Failed to load ${tech.name} image`)}
                 />
                 <Text style={[styles.techName, { color: theme.text }]}>{tech.name}</Text>
               </View>
@@ -354,6 +356,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 200,
     marginTop: spacing.lg,
+    marginBottom: spacing.lg,
     borderRadius: borderRadius.xl,
   },
   techGrid: {
@@ -364,12 +367,14 @@ const styles = StyleSheet.create({
   },
   techCard: {
     width: '30%',
+    minWidth: 90,
     backgroundColor: colors.gray[900],
     borderRadius: borderRadius.xl,
     borderWidth: 1,
     borderColor: colors.gray[800],
     padding: spacing.lg,
     alignItems: 'center',
+    marginBottom: spacing.md,
   },
   techImage: {
     width: 60,
@@ -381,5 +386,6 @@ const styles = StyleSheet.create({
     fontWeight: fontWeight.semibold,
     color: colors.white,
     textAlign: 'center',
+    flexWrap: 'wrap',
   },
 });
