@@ -5,6 +5,7 @@ This is a React Native mobile application for UnderratedCoder platform.
 ## 📚 Documentation
 
 - **[SETUP.md](./SETUP.md)** - Detailed setup guide for new contributors
+- **[TROUBLESHOOTING.md](./TROUBLESHOOTING.md)** - Quick fixes for common issues
 - **[check-environment.ps1](./check-environment.ps1)** - Windows environment check script
 - **[check-environment.sh](./check-environment.sh)** - Linux/Mac environment check script
 
