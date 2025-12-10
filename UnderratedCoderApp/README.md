@@ -1,36 +1,134 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# UnderratedCoder Mobile App
 
-# Getting Started
+This is a React Native mobile application for UnderratedCoder platform.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 📚 Documentation
 
-## Step 1: Start Metro
+- **[SETUP.md](./SETUP.md)** - Detailed setup guide for new contributors
+- **[check-environment.ps1](./check-environment.ps1)** - Windows environment check script
+- **[check-environment.sh](./check-environment.sh)** - Linux/Mac environment check script
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🚀 Quick Start
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+```bash
+# 1. Clone and navigate
+git clone https://github.com/raitushar217/underratedcoder-app.git
+cd underratedcoder-app/UnderratedCoderApp
 
-```sh
-# Using npm
+# 2. Install dependencies
+npm install
+
+# 3. Link icons (IMPORTANT!)
+npx react-native-asset
+
+# 4. Check your environment (Windows)
+.\check-environment.ps1
+
+# 5. Start Metro bundler
 npm start
 
-# OR using Yarn
+# 6. Run on Android (in new terminal)
+npm run android
+```
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
+- **npm** or **Yarn** package manager
+- **Java Development Kit (JDK)** 17 or higher
+- **Android Studio** with Android SDK (API 34 or higher)
+- **React Native CLI**: `npm install -g react-native-cli`
+
+### Android Setup
+1. Install Android Studio from [developer.android.com](https://developer.android.com/studio)
+2. During installation, ensure these components are selected:
+   - Android SDK
+   - Android SDK Platform
+   - Android Virtual Device (AVD)
+3. Configure environment variables:
+   - `ANDROID_HOME`: Path to Android SDK (e.g., `C:\Users\YourName\AppData\Local\Android\Sdk`)
+   - Add to PATH: `%ANDROID_HOME%\platform-tools` and `%ANDROID_HOME%\tools`
+
+## Installation Steps
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/raitushar217/underratedcoder-app.git
+cd underratedcoder-app/UnderratedCoderApp
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+# or
+yarn install
+```
+
+### Step 3: Link Vector Icons (Important!)
+
+After installing dependencies, link the react-native-vector-icons fonts:
+
+```bash
+npx react-native-asset
+```
+
+If the above doesn't work, manually link by running:
+
+```bash
+npx react-native link react-native-vector-icons
+```
+
+### Step 4: Clean and Rebuild (if needed)
+
+If you encounter build issues:
+
+```bash
+# Clean Android build
+cd android
+./gradlew clean
+cd ..
+
+# For Windows
+cd android
+gradlew clean
+cd ..
+```
+
+## Running the App
+
+### Step 1: Start Metro Bundler
+
+Open a terminal in the project root and start Metro:
+
+```bash
+npm start
+# or
 yarn start
 ```
 
-## Step 2: Build and run your app
+### Step 2: Run on Android
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+**Option A: Using Emulator**
+1. Open Android Studio
+2. Go to Tools → Device Manager
+3. Create or start an AVD (Android Virtual Device)
+4. Once emulator is running, in a new terminal:
 
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
+# or
 yarn android
 ```
+
+**Option B: Using Physical Device**
+1. Enable USB Debugging on your Android phone (Settings → Developer Options)
+2. Connect phone via USB
+3. Verify device is connected: `adb devices`
+4. Run: `npm run android`
 
 ### iOS
 
@@ -82,16 +180,112 @@ You've successfully run and modified your React Native App. :partying_face:
 - If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
 - If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
 
-# Troubleshooting
+## Common Issues & Solutions
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Issue 1: Icons Not Showing
+**Solution:** Link vector icons after installing dependencies
+```bash
+npx react-native-asset
+```
 
-# Learn More
+### Issue 2: Metro Bundler Error - "Unable to resolve module"
+**Solution:** Clear cache and reinstall
+```bash
+npm start -- --reset-cache
+# or delete node_modules and reinstall
+rm -rf node_modules
+npm install
+```
 
-To learn more about React Native, take a look at the following resources:
+### Issue 3: Android Build Failed - "SDK location not found"
+**Solution:** Create `android/local.properties` file with:
+```properties
+sdk.dir=C:\\Users\\YourUsername\\AppData\\Local\\Android\\Sdk
+```
+(Replace with your actual Android SDK path)
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Issue 4: Gradle Build Error
+**Solution:** Clean and rebuild
+```bash
+cd android
+./gradlew clean
+./gradlew assembleDebug
+cd ..
+```
+
+### Issue 5: "Command failed: gradlew.bat app:installDebug"
+**Solution:** 
+1. Make sure emulator is running
+2. Check `adb devices` to verify connection
+3. Try: `adb kill-server` then `adb start-server`
+4. Run `npm run android` again
+
+### Issue 6: Images Not Loading
+**Solution:** Make sure all image assets exist in `src/assets/images/` directory. Check console for specific missing images.
+
+### Issue 7: App crashes on startup
+**Solution:**
+1. Check Metro bundler is running
+2. Reload app: Shake device or press `Ctrl+M` (Windows) / `Cmd+M` (Mac)
+3. Select "Reload" from dev menu
+
+## Development Tips
+
+### Hot Reload
+When you save changes, the app automatically updates. For manual reload:
+- **Android**: Press `R` twice or `Ctrl+M` → Reload
+- Shake device or press hardware menu button for dev menu
+
+### Debug Menu
+- **Android Emulator**: `Ctrl+M` (Windows) or `Cmd+M` (Mac)
+- **Physical Device**: Shake the device
+
+### Checking Logs
+```bash
+# View all logs
+npx react-native log-android
+
+# Or use adb
+adb logcat
+```
+
+## Project Structure
+
+```
+UnderratedCoderApp/
+├── android/              # Android native code
+├── ios/                  # iOS native code (if applicable)
+├── src/
+│   ├── assets/          # Images and static files
+│   ├── components/      # Reusable components
+│   ├── context/         # React Context (Theme, etc.)
+│   ├── data/           # Static data files
+│   ├── navigation/      # Navigation configuration
+│   ├── screens/        # App screens
+│   └── styles/         # Global styles
+├── App.tsx             # Main app component
+└── package.json        # Dependencies
+```
+
+## Key Dependencies
+
+- **react-native**: 0.82.1
+- **react-navigation**: Navigation between screens
+- **react-native-vector-icons**: Icon library (Feather icons)
+- **react-native-linear-gradient**: Gradient backgrounds
+- **react-native-svg**: SVG support
+
+## Need Help?
+
+If you're still having issues after trying the solutions above:
+
+1. Check React Native documentation: [reactnative.dev](https://reactnative.dev/docs/troubleshooting)
+2. Ensure your environment is properly set up: [Environment Setup Guide](https://reactnative.dev/docs/set-up-your-environment)
+3. Search for similar issues on [Stack Overflow](https://stackoverflow.com/questions/tagged/react-native)
+
+## Additional Notes
+
+- Make sure your Node.js version is compatible (v18+)
+- For Windows users, run terminals as Administrator if you face permission issues
+- Keep Android Studio and SDK tools updated
+- Minimum Android API level: 21 (Android 5.0)
