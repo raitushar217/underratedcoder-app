@@ -1,99 +1,94 @@
-# React Native Conversion Summary
+# UnderratedCoder Mobile App
+
+**React Native mobile application for the UnderratedCoder learning platform.**
 
 ## 🎯 Project Overview
 
-I've created a complete conversion guide and starter files to transform your **UnderratedCoder** React web app into a React Native CLI mobile app while maintaining the exact same UI design.
+This is a fully functional React Native mobile app featuring:
+- 📱 Course listings (DSA & MERN Stack)
+- 🎓 Free courses and video tutorials
+- 💬 Community blog section
+- 📞 Contact and About pages
+- 🌓 Dark/Light theme support
+- 🔐 Google Sign In authentication
 
-## 📁 Files Created
+## 🚀 Quick Start
 
-### Documentation
-1. **REACT_NATIVE_CONVERSION_GUIDE.md** - Complete conversion guide explaining differences
-2. **SETUP_INSTRUCTIONS.md** - Step-by-step setup instructions
-3. **QUICK_REFERENCE.md** - Quick command reference and cheat sheet
-4. **README.md** - This summary file
+### For New Contributors
 
-### Code Files (in `react-native-app/` folder)
+**Start here:** [CONTRIBUTING.md](./CONTRIBUTING.md)
 
-#### Configuration
-- `package.json` - All required dependencies
-- `App.tsx` - Root app component
+This guide will walk you through everything from installing prerequisites to running the app.
 
-#### Source Files
-```
-src/
-├── styles/
-│   └── colors.ts              ✅ Complete color system
-├── types/
-│   └── navigation.ts          ✅ TypeScript navigation types
-├── components/
-│   └── ui/
-│       ├── Button.tsx         ✅ Custom button component
-│       ├── Input.tsx          ✅ Custom input component
-│       ├── Card.tsx           ✅ Card component
-│       └── Badge.tsx          ✅ Badge component
-├── screens/
-│   └── HomeScreen.tsx         ✅ Main home screen (fully converted)
-├── navigation/
-│   └── AppNavigator.tsx       ✅ Navigation setup
-└── components/
-    ├── Login.tsx              ⚠️ Needs creation
-    ├── Signup.tsx             ⚠️ Needs creation
-    ├── Jobs.tsx               ⚠️ Needs creation
-    └── Admissions.tsx         ⚠️ Needs creation
-```
+## 📚 Documentation
 
-## 🚀 Quick Start Guide
+Choose your guide based on your experience level:
 
-### Option 1: Automated Setup (PowerShell)
+### 🆕 First Time Setup
+1. **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Start here! Complete guide for new contributors
+2. **[UnderratedCoderApp/INSTALLATION_CHECKLIST.md](./UnderratedCoderApp/INSTALLATION_CHECKLIST.md)** - Pre-installation checklist
+3. **[UnderratedCoderApp/SETUP.md](./UnderratedCoderApp/SETUP.md)** - Detailed step-by-step setup
 
-```powershell
-# Navigate to your workspace
-cd a:\underratedcoder
+### 🔧 Troubleshooting
+- **[UnderratedCoderApp/TROUBLESHOOTING.md](./UnderratedCoderApp/TROUBLESHOOTING.md)** - Quick fixes for common issues
+- **[UnderratedCoderApp/check-environment.ps1](./UnderratedCoderApp/check-environment.ps1)** - Windows environment checker
+- **[UnderratedCoderApp/check-environment.sh](./UnderratedCoderApp/check-environment.sh)** - Linux/Mac environment checker
 
-# Run the setup script
-.\setup-react-native.ps1
+### 📖 Reference
+- **[UnderratedCoderApp/README.md](./UnderratedCoderApp/README.md)** - Main app documentation
 
-# Follow the prompts
+## ⚡ Quick Setup (Experienced Developers)
+
+```bash
+# Clone and install
+git clone https://github.com/raitushar217/underratedcoder-app.git
+cd underratedcoder-app/UnderratedCoderApp
+npm install
+npx react-native-asset
+
+# Check environment (Windows)
+.\check-environment.ps1
+
+# Run app
+npm start
+# New terminal:
+npm run android
 ```
 
-### Option 2: Manual Setup
+## 📱 Features
 
-```powershell
-# 1. Create React Native project
-npx react-native@latest init UnderratedCoder --template react-native-template-typescript
+### Screens
+- **Home** - Main screen with course listings and quick actions
+- **Free Courses** - Landing page for free course categories
+- **Free DSA Videos** - Java DSA course videos (6 days)
+- **Free Fullstack Videos** - MERN stack videos (39 lessons)
+- **Learn Coding** - Live class options (DSA & Fullstack)
+- **Community** - Blog posts and articles
+- **Contact Us** - Contact form and social media links
+- **About Us** - Company information and team
+- **Login** - Google Sign In authentication
+- **Course Details** - DSA and Fullstack course information
 
-# 2. Navigate to project
-cd UnderratedCoder
+### Functionality
+- ✅ Dark/Light theme toggle
+- ✅ Smooth navigation between screens
+- ✅ YouTube video integration
+- ✅ External link handling
+- ✅ Responsive layouts
+- ✅ Vector icons (Feather)
+- ✅ Gradient buttons
+- ✅ Image loading with fallbacks
 
-# 3. Install all dependencies
-npm install @react-navigation/native @react-navigation/stack react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-vector-icons react-native-svg react-native-linear-gradient react-native-webview react-native-reanimated
+## 🛠️ Tech Stack
 
-# 4. Create folder structure
-mkdir -p src/{components/ui,screens,navigation,styles,types,assets/images}
-
-# 5. Copy files from react-native-app folder
-
-# 6. Run the app
-npm start          # Terminal 1
-npm run android    # Terminal 2
-```
-
-## 📋 What's Been Converted
-
-### ✅ Completed Components
-
-1. **HomeScreen** - Fully converted with:
-   - Hero section
-   - Quick actions grid
-   - Featured courses with badges
-   - Statistics grid
-   - Why UnderratedCoder section
-   - Expert guidance section
-   - Certificate section
-   - Navigation integration
-
-2. **UI Components**:
-   - Button (all variants: default, outline, ghost, secondary)
+- **React Native** 0.82.1
+- **React Navigation** 7.x
+- **TypeScript** support
+- **React Native Vector Icons**
+- **Linear Gradient**
+- **SVG support**
+- **Async Storage**
+- **Google Sign In** (ready to implement)
    - Input (with icon support and error states)
    - Card (with shadows and styling)
    - Badge (all variants)
